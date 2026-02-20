@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Alert System</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Financial Alert System</h1>
+            <p>Monitor stocks and cryptocurrencies with real-time alerts</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Price Checker -->
+            <section class="card">
+                <h2>🔍 Price Checker</h2>
+                <div class="input-group">
+                    <input type="text" id="symbol-input" placeholder="Enter symbol (e.g., AAPL, BTC)">
+                    <button onclick="checkPrice()">Check Price</button>
+                </div>
+                <div id="price-result" class="result-box"></div>
+            </section>
+
+            <!-- Create Alert -->
+            <section class="card">
+                <h2>⚡ Create Alert</h2>
+                <form id="alert-form">
+                    <div class="form-group">
+                        <label for="alert-symbol">Symbol:</label>
+                        <input type="text" id="alert-symbol" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="alert-type">Type:</label>
+                        <select id="alert-type">
+                            <option value="stock">Stock</option>
+                            <option value="crypto">Cryptocurrency</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="threshold">Threshold ($):</label>
+                        <input type="number" id="threshold" step="0.01" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="condition">Condition:</label>
+                        <select id="condition">
+                            <option value="above">Above</option>
+                            <option value="below">Below</option>
+                            <option value="equals">Equals</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="notification-method">Notify via:</label>
+                        <select id="notification-method">
+                            <option value="email">Email</option>
+                            <option value="sms">SMS</option>
+                            <option value="webhook">Webhook</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="contact">Contact:</label>
+                        <input type="text" id="contact" placeholder="email@example.com or phone number" required>
+                    </div>
+                    
+                    <button type="submit">Create Alert</button>
+                </form>
+            </section>
+
+            <!-- Watchlist -->
+            <section class="card">
+                <h2>📋 Watchlist</h2>
+                <div class="input-group">
+                    <input type="text" id="watchlist-symbol" placeholder="Add symbol">
+                    <button onclick="addToWatchlist()">Add</button>
+                </div>
+                <div id="watchlist-items" class="watchlist-grid"></div>
+            </section>
+
+            <!-- Active Alerts -->
+            <section class="card">
+                <h2>🔔 Active Alerts</h2>
+                <div id="alerts-list" class="alerts-container"></div>
+            </section>
+
+            <!-- Chart -->
+            <section class="card full-width">
+                <h2>📈 Price Chart</h2>
+                <div class="chart-controls">
+                    <input type="text" id="chart-symbol" placeholder="Enter symbol" value="AAPL">
+                    <select id="chart-period">
+                        <option value="1d">1 Day</option>
+                        <option value="5d">5 Days</option>
+                        <option value="1mo">1 Month</option>
+                        <option value="3mo">3 Months</option>
+                        <option value="1y">1 Year</option>
+                    </select>
+                    <button onclick="loadChart()">Load Chart</button>
+                </div>
+                <canvas id="priceChart"></canvas>
+            </section>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

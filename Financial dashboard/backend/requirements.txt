@@ -1,0 +1,13 @@
+flask==2.3.3
+flask-cors==4.0.0
+flask-socketio==5.3.4
+yfinance==0.2.33
+pandas==2.2.0
+numpy==1.24.3
+requests==2.31.0
+schedule==1.2.0
+sqlalchemy==2.0.20
+python-dotenv==1.0.0
+apscheduler==3.10.4
+twilio==8.10.0
+sendgrid==6.10.0
